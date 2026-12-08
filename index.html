@@ -647,6 +647,10 @@ section.block{padding:clamp(96px,13vh,150px) 0}
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  /* outreach tag: ?t=v12 turns every bot link into start=site_solfa_v12 */
+  const tag = (new URLSearchParams(location.search).get('t') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 20);
+  if (tag) document.querySelectorAll('a[href*="start=site_solfa"]').forEach(a => { a.href = a.href.replace('start=site_solfa', 'start=site_solfa_' + tag); });
+
   /* ---------- the keyboard: two octaves, C4 to C6 ---------- */
   const NAMES = ['До','Ре','Мі','Фа','Соль','Ля','Сі'];
   const WHITE = [0,2,4,5,7,9,11];                 // semitones of white keys in an octave
